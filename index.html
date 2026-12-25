@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURGE — Player or Watcher</title>
+<meta name="claude:search" content="A clickable prototype of SURGE, a live mission platform where you pick Player or Watcher, register or log in, and land on a dashboard. Players see their videos, likes, comments and XLM earnings with a card-style wallet; watchers browse live streams and videos, a top-players podium, top watchers and search, and tip players with floating reactions. Players can upload real videos that play in the page and set a profile photo; icons are Lucide. During a live stream, watchers send players tasks with an XLM reward locked in a simulated escrow, released when they approve the proof. Dark electric-blue app styling, similar to a Twitch or Nerve-style watch-and-play app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- icons: Lucide (lucide-static 1.89.0, ISC license) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" /></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7 7 17" /> <path d="M17 17H7V7" /></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></symbol>
+  <symbol id="i-hour" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+  <symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+  <symbol id="i-proof" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></symbol>
+</svg>
+
+<!-- ============ top bar ============ -->
+<header class="top">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" aria-label="SURGE home">
+      <img src="logo.svg" width="30" height="30" alt="">
+      SURGE
+    </button>
+    <div class="sp"></div>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<!-- ============ 1. choose role ============ -->
+<main id="vHome">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="dots"></div>
+  <div class="wrap hero">
+    <span class="badge"><span class="d"></span><span id="liveCount">4 players live right now</span></span>
+    <h1>Play the mission, or <em>watch it live.</em></h1>
+    <p class="lede">Players take on real-world missions and stream them. Watchers follow, react and tip in XLM. Everyone gets a Stellar wallet.</p>
+    <div class="hstats"><div><b>8</b><span>players</span></div><div><b>13</b><span>mission videos</span></div><div><b>11,375</b><span>XLM earned</span></div></div>
+    <div class="roles">
+      <button class="role" data-role="player">
+        <span class="art"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A44"/><stop offset=".55" stop-color="#3A4C9C"/><stop offset=".85" stop-color="#E7835D"/><stop offset="1" stop-color="#FFC27A"/></linearGradient><radialGradient id="ps"><stop offset="0" stop-color="#FFF6DE"/><stop offset=".4" stop-color="#FFD08A" stop-opacity=".8"/><stop offset="1" stop-color="#FFB070" stop-opacity="0"/></radialGradient></defs>
+          <rect width="480" height="240" fill="url(#pa)"/><circle cx="330" cy="205" r="95" fill="url(#ps)"/>
+          <g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="24" r="1"/><circle cx="220" cy="54" r="1.2"/><circle cx="400" cy="34" r="1.3"/><circle cx="440" cy="70" r="1"/></g>
+          <path d="M0 192c80-30 160-8 240-24s160 12 240 0v72H0z" fill="#141B36"/><path d="M0 218c100-16 200 8 300-6s130 6 180 2v26H0z" fill="#090E1E"/>
+          <g fill="#090E1E"><circle cx="178" cy="104" r="13"/><path d="M169 119l-15 37 11 4 9-17 4 24-15 30 11 5 17-30 13 24 10-5-15-33-4-26 13 11 15-4-2-10-13 3-17-17z"/></g>
+          <path d="M30 228C120 212 200 205 280 190" stroke="#6FE3FF" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 11"/>
+          <rect x="20" y="20" width="72" height="30" rx="15" fill="#FF4D6A"/><circle cx="38" cy="35" r="4.5" fill="#fff"/><text x="62" y="40" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="800" font-size="13">LIVE</text>
+          <g transform="translate(330 22)"><rect width="128" height="44" rx="14" fill="rgba(3,6,14,.65)"/><text x="16" y="20" fill="#8592B2" font-family="Inter" font-size="11">Earned today</text><text x="16" y="36" fill="#6FE3FF" font-family="Space Grotesk" font-weight="700" font-size="16">+45.00 XLM</text></g>
+        </svg></span>
+        <span class="tx">
+          <h2>Player</h2>
+          <p>Accept missions, go live or upload proof, and get paid in XLM.</p>
+          <ul><li><svg class="i"><use href="#i-check"/></svg>Your videos, likes and comments</li><li><svg class="i"><use href="#i-check"/></svg>XLM earnings and tips in your wallet</li><li><svg class="i"><use href="#i-check"/></svg>Your rank on the leaderboard</li></ul>
+          <span class="go">Continue as Player <svg class="i"><use href="#i-right"/></svg></span>
+        </span>
+      </button>
+      <button class="role" data-role="watcher">
+        <span class="art"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="wa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140F3A"/><stop offset="1" stop-color="#0A1226"/></linearGradient>
+          <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8BFF"/><stop offset="1" stop-color="#16224A"/></linearGradient><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B7BFF"/><stop offset="1" stop-color="#1B1748"/></linearGradient><linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FE3FF"/><stop offset="1" stop-color="#10284A"/></linearGradient></defs>
+          <rect width="480" height="240" fill="url(#wa)"/>
+          <g><rect x="28" y="26" width="200" height="116" rx="16" fill="url(#t1)"/><rect x="244" y="26" width="208" height="54" rx="14" fill="url(#t2)"/><rect x="244" y="88" width="100" height="54" rx="14" fill="url(#t3)"/><rect x="352" y="88" width="100" height="54" rx="14" fill="url(#t1)"/>
+          <rect x="28" y="154" width="130" height="62" rx="14" fill="url(#t2)"/><rect x="166" y="154" width="130" height="62" rx="14" fill="url(#t3)"/><rect x="304" y="154" width="148" height="62" rx="14" fill="url(#t2)"/></g>
+          <circle cx="128" cy="84" r="24" fill="rgba(255,255,255,.18)"/><path d="M120 72v24l20-12z" fill="#fff"/>
+          <rect x="40" y="38" width="64" height="24" rx="12" fill="#FF4D6A"/><text x="72" y="54" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="800" font-size="12">LIVE</text>
+          <g fill="#FF6F8A"><path d="M402 52c0 0-12-7-14-14-2-6 2-11 7-11 3 0 5 2 7 4 2-2 4-4 7-4 5 0 9 5 7 11-2 7-14 14-14 14z" opacity=".95"/><path d="M372 70c0 0-7-4-8-8-1-3 1-6 4-6 2 0 3 1 4 2 1-1 2-2 4-2 3 0 5 3 4 6-1 4-8 8-8 8z" opacity=".6"/></g>
+          <g transform="translate(372 186)"><circle r="26" fill="#35E39B"/><text y="6" text-anchor="middle" fill="#04140C" font-family="Space Grotesk" font-weight="700" font-size="17">+5</text></g>
+        </svg></span>
+        <span class="tx">
+          <h2>Watcher</h2>
+          <p>Watch players live, react, and tip the ones you back.</p>
+          <ul><li><svg class="i"><use href="#i-check"/></svg>Live streams and mission videos</li><li><svg class="i"><use href="#i-check"/></svg>Top players and top watchers</li><li><svg class="i"><use href="#i-check"/></svg>Search any player or watcher</li></ul>
+          <span class="go">Continue as Watcher <svg class="i"><use href="#i-right"/></svg></span>
+        </span>
+      </button>
+    </div>
+    <p class="safe"><svg class="i"><use href="#i-shield"/></svg>Missions are reviewed and safe by design: no dangerous dares, 18+ accounts only.</p>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="row" id="tickRow"></div></div>
+</main>
+
+<!-- ============ 2. register / login ============ -->
+<main id="vAuth" class="hide">
+  <div class="authbox">
+    <div class="aside" id="authAside"></div>
+    <form class="auth" id="authForm" novalidate>
+      <button type="button" class="back" id="backBtn">← Choose a different role</button>
+      <h1 id="authTitle">Welcome back</h1>
+      <span class="rolechip" id="authRole"></span>
+      <div class="tabs" id="tabs" role="tablist"><span class="knob"></span>
+        <button type="button" id="tabLogin" class="on">Log in</button>
+        <button type="button" id="tabReg">Register</button>
+      </div>
+      <div id="regOnly" class="hide">
+        <label for="fName">Display name</label>
+        <input id="fName" autocomplete="name" placeholder="Maria Santos">
+        <label for="fCity">City</label>
+        <input id="fCity" placeholder="Manila">
+      </div>
+      <label for="fUser">Username</label>
+      <input id="fUser" autocomplete="username" placeholder="e.g. kai.runs">
+      <label for="fPass">Password</label>
+      <input id="fPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+      <div class="err" id="authErr" role="alert"></div>
+      <button class="btn p submit" type="submit" id="authSubmit">Log in</button>
+      <div class="demo">Prototype: accounts stay in this browser only, so don't use a real password. Or try a demo account:
+        <div class="list" id="demoList"></div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- ============ shared dashboard styles ============ -->
+
+<!-- ============ 3. player dashboard ============ -->
+<main id="vPlayer" class="hide dash"><div class="wrap" id="playerRoot"></div></main>
+
+<!-- ============ 4. watcher dashboard ============ -->
+<main id="vWatcher" class="hide dash"><div class="wrap" id="watcherRoot"></div></main>
+
+<!-- ============ video / profile modal ============ -->
+<div class="modal hide" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"><svg class="i"><use href="#i-check"/></svg><span id="toastT"></span></div>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mut);font-size:14px">
+  <div class="wrap">SURGE prototype. Players, watchers, videos and amounts are sample data; the wallet is simulated (no real XLM moves).</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
